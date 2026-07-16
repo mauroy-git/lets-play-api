@@ -1,0 +1,24 @@
+server:
+  port: 8080
+  error:
+    include-message: never
+    include-binding-errors: never
+    include-stacktrace: never
+
+spring:
+  application:
+    name: lets-play
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/letsplay}
+
+jwt:
+  # Override with an environment variable in real deployments — never commit a real secret.
+  secret: ${JWT_SECRET:change-this-super-secret-key-min-32-characters-long}
+  expiration-ms: ${JWT_EXPIRATION_MS:86400000} # 24h
+
+logging:
+  level:
+    root: INFO
+    com.letsplay: DEBUG
+    org.springframework.security: INFO
